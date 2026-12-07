@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Océanos Hoy | ODS 14</title>
-
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; color: #123b4a; background: #f0fbfc; line-height: 1.6; }
@@ -37,7 +36,6 @@
     .final .button { margin-top: 20px; }
     footer { text-align: center; padding: 25px; background: #063b52; color: white; font-size: 14px; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b942; outline-offset: 4px; }
-
     .registro { padding: 70px 20px; background: linear-gradient(135deg, #e0f7fa, #dbeafe); text-align: center; }
     .registro-contenido { max-width: 650px; margin: auto; padding: 35px; background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,70,100,.12); }
     .registro .etiqueta { color: #078b9b; font-weight: bold; letter-spacing: 2px; font-size: 13px; }
@@ -61,7 +59,6 @@
     .mensaje.ok { background: #e7f8ed; color: #17633a; }
     .mensaje.error { background: #fff0ef; color: #9b2c2c; }
     .oculto { display: none !important; }
-
     @media (max-width: 760px) {
       header { justify-content: center; }
       nav { justify-content: center; gap: 12px; }
@@ -76,7 +73,6 @@
     }
   </style>
 </head>
-
 <body>
   <header>
     <div class="logo">🌊 Océanos Hoy</div>
@@ -146,11 +142,6 @@
     </section>
   </main>
 
-  <footer>
-    <p>Océanos Hoy · Proyecto educativo · Objetivo de Desarrollo Sostenible 14</p>
-    <p>Protejamos la vida submarina. 🌊</p>
-  </footer>
-
   <section id="registro" class="registro">
     <div class="registro-contenido">
       <span class="etiqueta">🌊 COMUNIDAD OCÉANOS HOY</span>
@@ -161,10 +152,8 @@
         <form id="form-auth">
           <label for="correo">Correo electrónico</label>
           <input type="email" id="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
-
           <label for="contrasena">Contraseña</label>
           <input type="password" id="contrasena" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
-
           <div class="auth-actions">
             <button type="button" id="btn-registro">Crear cuenta</button>
             <button type="submit" id="btn-entrar">Iniciar sesión</button>
@@ -185,9 +174,7 @@
           <button type="submit" id="btn-guardar">Guardar mi participación</button>
         </form>
         <h3 style="margin-top:22px;">Mis participaciones</h3>
-        <div id="lista-participaciones" class="participacion-lista">
-          <p>Tus participaciones aparecerán aquí.</p>
-        </div>
+        <div id="lista-participaciones" class="participacion-lista"><p>Tus participaciones aparecerán aquí.</p></div>
         <button type="button" id="btn-salir">Cerrar sesión</button>
       </div>
 
@@ -196,11 +183,15 @@
     </div>
   </section>
 
-  <!-- Supabase JavaScript SDK -->
+  <footer>
+    <p>Océanos Hoy · Proyecto educativo · Objetivo de Desarrollo Sostenible 14</p>
+    <p>Protejamos la vida submarina. 🌊</p>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Pega aquí los datos de tu proyecto Supabase.
-    // Usa únicamente Project URL y Publishable key. Nunca uses secret/service_role.
+    // IMPORTANTE: pega aquí tu Project URL (sin /rest/v1/) y tu Publishable key.
+    // Nunca uses una Secret key ni service_role en una página pública.
     const SUPABASE_URL = "https://usqjhvknsqoojtywnrii.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_O6AREOOpg-gJedJIyBxs8g_lZL0-K89";
 
@@ -211,11 +202,12 @@
     const contrasenaInput = document.getElementById("contrasena");
     const lista = document.getElementById("lista-participaciones");
 
-    let clienteSupabase = null;
+    // Nombre propio para evitar conflictos con el SDK global window.supabase.
+    let oceanClient = null;
 
-    function mostrarMensaje(texto, tipo) {
+    function mostrarMensaje(texto, tipo = "") {
       mensaje.textContent = texto;
-      mensaje.className = "mensaje " + (tipo || "");
+      mensaje.className = "mensaje " + tipo;
     }
 
     function mostrarSesion(usuario) {
@@ -229,10 +221,11 @@
     }
 
     async function cargarParticipaciones() {
-      const { data: { user }, error: errorUsuario } = await supabase.auth.getUser();
+      if (!oceanClient) return;
+      const { data: { user }, error: errorUsuario } = await oceanClient.auth.getUser();
       if (errorUsuario || !user) return;
 
-      const { data, error } = await supabase
+      const { data, error } = await oceanClient
         .from("participaciones")
         .select("id, forma_participacion")
         .order("id", { ascending: false });
@@ -259,28 +252,34 @@
     }
 
     async function iniciarAplicacion() {
-     if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
-  mostrarMensaje("Falta configurar Supabase.", "error");
-  return;
-}
+      if (
+        !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY ||
+        SUPABASE_URL.includes("PEGA_AQUI") ||
+        SUPABASE_PUBLISHABLE_KEY.includes("PEGA_AQUI")
+      ) {
+        mostrarMensaje("Falta configurar el Project URL y la Publishable key.", "error");
+        return;
+      }
 
-      if (!window.supabase || !window.supabase.createClient) {
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
         mostrarMensaje("No se pudo cargar Supabase. Revisa tu conexión a internet y vuelve a cargar la página.", "error");
         return;
       }
 
-      clienteSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      oceanClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-      const { data: { session }, error } = await supabase.auth.getSession();
-      if (error) mostrarMensaje("No se pudo comprobar la sesión: " + error.message, "error");
+      const { data, error } = await oceanClient.auth.getSession();
+      if (error) {
+        mostrarMensaje("No se pudo comprobar la sesión: " + error.message, "error");
+      }
 
+      const session = data ? data.session : null;
       mostrarSesion(session ? session.user : null);
       if (session) await cargarParticipaciones();
 
-     clienteSupabase.auth.onAuthStateChange((event, sessionActual) => {
+      oceanClient.auth.onAuthStateChange((event, sessionActual) => {
         mostrarSesion(sessionActual ? sessionActual.user : null);
         if (sessionActual) {
-          // Se difiere la consulta para evitar ejecutar otra llamada Auth dentro del callback.
           setTimeout(() => cargarParticipaciones(), 0);
         } else {
           lista.replaceChildren();
@@ -289,7 +288,7 @@
     }
 
     document.getElementById("btn-registro").addEventListener("click", async () => {
-      if (!clienteSupabase) return mostrarMensaje("Primero configura las claves de Supabase.", "error");
+      if (!oceanClient) return mostrarMensaje("Supabase no está configurado. Revisa el Project URL y la Publishable key.", "error");
       const email = correoInput.value.trim();
       const password = contrasenaInput.value;
       if (!email || !password) return mostrarMensaje("Escribe tu correo y contraseña para crear tu cuenta.", "error");
@@ -297,71 +296,110 @@
 
       const boton = document.getElementById("btn-registro");
       boton.disabled = true;
-      const { data, error } = await clienteSupabase.auth.signUp({ email, password });
-      boton.disabled = false;
+      boton.textContent = "Creando cuenta…";
 
-      if (error) return mostrarMensaje("No se pudo crear la cuenta: " + error.message, "error");
-      if (data.session) {
-        mostrarMensaje("¡Cuenta creada! Ya puedes guardar tu participación.", "ok");
-        mostrarSesion(data.user);
-        await cargarParticipaciones();
-      } else {
-        mostrarMensaje("Cuenta creada. Revisa tu correo para confirmar la cuenta y después inicia sesión.", "ok");
+      try {
+        const { data, error } = await oceanClient.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin + window.location.pathname
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          mostrarMensaje("¡Cuenta creada! Ya puedes guardar tu participación.", "ok");
+          mostrarSesion(data.user);
+          await cargarParticipaciones();
+        } else {
+          mostrarMensaje("Cuenta creada. Si Supabase solicita confirmar tu correo, abre el mensaje y vuelve a esta página para iniciar sesión.", "ok");
+        }
+      } catch (error) {
+        mostrarMensaje("No se pudo crear la cuenta: " + error.message, "error");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Crear cuenta";
       }
     });
 
     document.getElementById("form-auth").addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!supabase) return mostrarMensaje("Primero configura las claves de Supabase.", "error");
+      if (!oceanClient) return mostrarMensaje("Supabase no está configurado. Revisa el Project URL y la Publishable key.", "error");
       const email = correoInput.value.trim();
       const password = contrasenaInput.value;
+      if (!email || !password) return mostrarMensaje("Escribe tu correo y contraseña para iniciar sesión.", "error");
+
       const boton = document.getElementById("btn-entrar");
       boton.disabled = true;
+      boton.textContent = "Iniciando sesión…";
 
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      boton.disabled = false;
-
-      if (error) return mostrarMensaje("No se pudo iniciar sesión: " + error.message, "error");
-      mostrarMensaje("¡Bienvenida/o! Has iniciado sesión correctamente.", "ok");
-      mostrarSesion(data.user);
-      await cargarParticipaciones();
+      try {
+        const { data, error } = await oceanClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        mostrarMensaje("¡Bienvenida/o! Has iniciado sesión correctamente.", "ok");
+        mostrarSesion(data.user);
+        await cargarParticipaciones();
+      } catch (error) {
+        mostrarMensaje("No se pudo iniciar sesión: " + error.message, "error");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Iniciar sesión";
+      }
     });
 
     document.getElementById("form-participacion").addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!supabase) return mostrarMensaje("Supabase no está configurado.", "error");
+      if (!oceanClient) return mostrarMensaje("Supabase no está configurado.", "error");
 
-      const { data: { user }, error: errorUsuario } = await supabase.auth.getUser();
+      const { data: { user }, error: errorUsuario } = await oceanClient.auth.getUser();
       if (errorUsuario || !user) return mostrarMensaje("Tu sesión no está activa. Inicia sesión otra vez.", "error");
 
       const forma = document.getElementById("interes").value;
       const boton = document.getElementById("btn-guardar");
       boton.disabled = true;
+      boton.textContent = "Guardando…";
 
-      const { error } = await clienteSupabase.from("participaciones").insert({
-        user_id: user.id,
-        forma_participacion: forma
-      });
-
-      boton.disabled = false;
-      if (error) return mostrarMensaje("No se pudo guardar: " + error.message, "error");
-
-      mostrarMensaje("¡Participación guardada correctamente!", "ok");
-      await cargarParticipaciones();
+      try {
+        const { error } = await oceanClient.from("participaciones").insert({
+          user_id: user.id,
+          forma_participacion: forma
+        });
+        if (error) throw error;
+        mostrarMensaje("¡Participación guardada correctamente!", "ok");
+        await cargarParticipaciones();
+      } catch (error) {
+        mostrarMensaje("No se pudo guardar: " + error.message, "error");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Guardar mi participación";
+      }
     });
 
     document.getElementById("btn-salir").addEventListener("click", async () => {
-      if (!supabase) return;
-      const { error } = await supabase.auth.signOut();
-      if (error) return mostrarMensaje("No se pudo cerrar sesión: " + error.message, "error");
-      mostrarMensaje("Sesión cerrada correctamente.", "ok");
-      mostrarSesion(null);
-      lista.replaceChildren();
-      correoInput.value = "";
-      contrasenaInput.value = "";
+      if (!oceanClient) return;
+      const boton = document.getElementById("btn-salir");
+      boton.disabled = true;
+      try {
+        const { error } = await oceanClient.auth.signOut();
+        if (error) throw error;
+        mostrarMensaje("Sesión cerrada correctamente.", "ok");
+        mostrarSesion(null);
+        lista.replaceChildren();
+        correoInput.value = "";
+        contrasenaInput.value = "";
+      } catch (error) {
+        mostrarMensaje("No se pudo cerrar sesión: " + error.message, "error");
+      } finally {
+        boton.disabled = false;
+      }
     });
 
-    iniciarAplicacion();
+    iniciarAplicacion().catch((error) => {
+      console.error("Error al iniciar Océanos Hoy:", error);
+      mostrarMensaje("Ocurrió un error al conectar con Supabase: " + error.message, "error");
+    });
   </script>
 </body>
 </html>
