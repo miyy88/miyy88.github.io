@@ -211,7 +211,7 @@
     const contrasenaInput = document.getElementById("contrasena");
     const lista = document.getElementById("lista-participaciones");
 
-    let supabase = null;
+    let clienteSupabase = null;
 
     function mostrarMensaje(texto, tipo) {
       mensaje.textContent = texto;
@@ -269,7 +269,7 @@
         return;
       }
 
-      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      clienteSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
       const { data: { session }, error } = await supabase.auth.getSession();
       if (error) mostrarMensaje("No se pudo comprobar la sesión: " + error.message, "error");
@@ -277,7 +277,7 @@
       mostrarSesion(session ? session.user : null);
       if (session) await cargarParticipaciones();
 
-      supabase.auth.onAuthStateChange((event, sessionActual) => {
+     clienteSupabase.auth.onAuthStateChange((event, sessionActual) => {
         mostrarSesion(sessionActual ? sessionActual.user : null);
         if (sessionActual) {
           // Se difiere la consulta para evitar ejecutar otra llamada Auth dentro del callback.
@@ -289,7 +289,7 @@
     }
 
     document.getElementById("btn-registro").addEventListener("click", async () => {
-      if (!supabase) return mostrarMensaje("Primero configura las claves de Supabase.", "error");
+      if (!clienteSupabase) return mostrarMensaje("Primero configura las claves de Supabase.", "error");
       const email = correoInput.value.trim();
       const password = contrasenaInput.value;
       if (!email || !password) return mostrarMensaje("Escribe tu correo y contraseña para crear tu cuenta.", "error");
@@ -297,7 +297,7 @@
 
       const boton = document.getElementById("btn-registro");
       boton.disabled = true;
-      const { data, error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await clienteSupabase.auth.signUp({ email, password });
       boton.disabled = false;
 
       if (error) return mostrarMensaje("No se pudo crear la cuenta: " + error.message, "error");
@@ -338,7 +338,7 @@
       const boton = document.getElementById("btn-guardar");
       boton.disabled = true;
 
-      const { error } = await supabase.from("participaciones").insert({
+      const { error } = await clienteSupabase.from("participaciones").insert({
         user_id: user.id,
         forma_participacion: forma
       });
