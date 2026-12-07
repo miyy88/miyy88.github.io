@@ -6,322 +6,80 @@
   <title>Océanos Hoy | ODS 14</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; color: #123b4a; background: #f0fbfc; line-height: 1.6; }
+    header { background: #fff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-shadow: 0 3px 15px #123b4a12; }
+    .logo { color: #087e8b; font-size: 25px; font-weight: bold; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    nav a { color: #174b5a; text-decoration: none; font-weight: bold; }
+    nav a:hover { color: #08a6ad; }
+    .hero { min-height: 540px; padding: 90px 8%; display: flex; align-items: center; color: white; background: linear-gradient(90deg, #063b52e8, #063b5260), url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85") center/cover; }
+    .hero-content { max-width: 650px; }
+    .tag { display: inline-block; background: #ffffff25; border: 1px solid #ffffff70; padding: 7px 15px; border-radius: 30px; margin-bottom: 20px; }
+    h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.1; margin-bottom: 20px; }
+    .hero p { font-size: 19px; margin-bottom: 28px; }
+    .button { display: inline-block; background: #28c6bd; color: #063b52; padding: 13px 23px; border-radius: 30px; text-decoration: none; font-weight: bold; margin: 5px 8px 5px 0; transition: .2s; border: 0; cursor: pointer; }
+    .button:hover { background: #fff; transform: translateY(-2px); }
+    .button.secondary { background: white; }
+    section { padding: 75px 8%; }
+    .section-title { text-align: center; font-size: 34px; color: #087e8b; margin-bottom: 15px; }
+    .section-intro { text-align: center; max-width: 720px; margin: 0 auto 35px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 35px; }
+    .card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 22px #123b4a12; }
+    .card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .card-content { padding: 23px; }
+    .card h3 { color: #087e8b; margin-bottom: 10px; }
+    .highlight { background: #d9f5f2; }
+    .action-list { max-width: 750px; margin: 30px auto; display: grid; gap: 15px; }
+    .action { background: white; padding: 20px; border-radius: 14px; border-left: 5px solid #20b9b0; }
+    .final { text-align: center; background: #07536a; color: white; }
+    .final h2 { font-size: 35px; margin-bottom: 15px; }
+    .final .button { margin-top: 20px; }
+    footer { text-align: center; padding: 25px; background: #063b52; color: white; font-size: 14px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b942; outline-offset: 4px; }
 
-    body {
-      font-family: Arial, sans-serif;
-      color: #123b4a;
-      background: #f0fbfc;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #ffffff;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      box-shadow: 0 3px 15px #123b4a12;
-    }
-
-    .logo {
-      color: #087e8b;
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    nav a {
-      color: #174b5a;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: #08a6ad;
-    }
-
-    .hero {
-      min-height: 540px;
-      padding: 90px 8%;
-      display: flex;
-      align-items: center;
-      color: white;
-      background:
-        linear-gradient(90deg, #063b52e8, #063b5260),
-        url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85")
-        center/cover;
-    }
-
-    .hero-content {
-      max-width: 650px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #ffffff25;
-      border: 1px solid #ffffff70;
-      padding: 7px 15px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 19px;
-      margin-bottom: 28px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #28c6bd;
-      color: #063b52;
-      padding: 13px 23px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 5px 8px 5px 0;
-      transition: 0.2s;
-    }
-
-    .button:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    .button.secondary {
-      background: white;
-    }
-
-    section {
-      padding: 75px 8%;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 34px;
-      color: #087e8b;
-      margin-bottom: 15px;
-    }
-
-    .section-intro {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 35px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 35px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 22px #123b4a12;
-    }
-
-    .card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-content {
-      padding: 23px;
-    }
-
-    .card h3 {
-      color: #087e8b;
-      margin-bottom: 10px;
-    }
-
-    .highlight {
-      background: #d9f5f2;
-    }
-
-    .action-list {
-      max-width: 750px;
-      margin: 30px auto;
-      display: grid;
-      gap: 15px;
-    }
-
-    .action {
-      background: white;
-      padding: 20px;
-      border-radius: 14px;
-      border-left: 5px solid #20b9b0;
-    }
-
-    .final {
-      text-align: center;
-      background: #07536a;
-      color: white;
-    }
-
-    .final h2 {
-      font-size: 35px;
-      margin-bottom: 15px;
-    }
-
-    .final .button {
-      margin-top: 20px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #063b52;
-      color: white;
-      font-size: 14px;
-    }
-
-    a:focus-visible {
-      outline: 3px solid #f5b942;
-      outline-offset: 4px;
-    }
+    .registro { padding: 70px 20px; background: linear-gradient(135deg, #e0f7fa, #dbeafe); text-align: center; }
+    .registro-contenido { max-width: 650px; margin: auto; padding: 35px; background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,70,100,.12); }
+    .registro .etiqueta { color: #078b9b; font-weight: bold; letter-spacing: 2px; font-size: 13px; }
+    .registro h2 { color: #075985; font-size: 32px; margin: 15px 0; }
+    .registro p { color: #456477; line-height: 1.7; }
+    .registro form { display: flex; flex-direction: column; text-align: left; gap: 12px; margin-top: 25px; }
+    .registro label { color: #075985; font-weight: bold; }
+    .registro input, .registro select { width: 100%; padding: 13px; border: 1px solid #b6dce5; border-radius: 10px; font-size: 15px; background: #f8fdff; }
+    .registro button { padding: 14px; border: none; border-radius: 12px; background: #078b9b; color: white; font-weight: bold; font-size: 15px; margin-top: 8px; cursor: pointer; }
+    .registro button:hover { background: #056b79; }
+    .registro button:disabled { opacity: .6; cursor: wait; }
+    .registro .aviso { margin-top: 20px; font-size: 13px; color: #718096; }
+    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .auth-actions button { margin-top: 5px; }
+    .panel-usuario { margin-top: 24px; padding-top: 22px; border-top: 1px solid #d7edf1; text-align: left; }
+    .panel-usuario h3 { color: #087e8b; margin-bottom: 10px; }
+    .participacion-lista { margin-top: 18px; display: grid; gap: 9px; }
+    .participacion-item { background: #eaf9f8; border-left: 4px solid #20b9b0; border-radius: 9px; padding: 11px 13px; color: #174b5a; }
+    .mensaje { margin-top: 14px; padding: 11px 13px; border-radius: 9px; font-size: 14px; text-align: left; }
+    .mensaje:empty { display: none; }
+    .mensaje.ok { background: #e7f8ed; color: #17633a; }
+    .mensaje.error { background: #fff0ef; color: #9b2c2c; }
+    .oculto { display: none !important; }
 
     @media (max-width: 760px) {
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 480px;
-        padding: 65px 7%;
-      }
-
-      section {
-        padding: 55px 7%;
-      }
+      header { justify-content: center; }
+      nav { justify-content: center; gap: 12px; }
+      .cards { grid-template-columns: 1fr; }
+      .hero { min-height: 480px; padding: 65px 7%; }
+      section { padding: 55px 7%; }
     }
-  
-/* ESTILOS DE LA COMUNIDAD OCEANOS HOY */
-.registro {
-  padding: 70px 20px;
-  background: linear-gradient(135deg, #e0f7fa, #dbeafe);
-  text-align: center;
-}
-
-.registro-contenido {
-  max-width: 650px;
-  margin: auto;
-  padding: 35px;
-  background: white;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 70, 100, 0.12);
-}
-
-.registro .etiqueta {
-  color: #078b9b;
-  font-weight: bold;
-  letter-spacing: 2px;
-  font-size: 13px;
-}
-
-.registro h2 {
-  color: #075985;
-  font-size: 32px;
-  margin: 15px 0;
-}
-
-.registro p {
-  color: #456477;
-  line-height: 1.7;
-}
-
-.registro form {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.registro label {
-  color: #075985;
-  font-weight: bold;
-}
-
-.registro input,
-.registro select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  border: 1px solid #b6dce5;
-  border-radius: 10px;
-  font-size: 15px;
-  background: #f8fdff;
-}
-
-.registro button {
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  background: #078b9b;
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  margin-top: 10px;
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.registro .aviso {
-  margin-top: 20px;
-  font-size: 13px;
-  color: #718096;
-}
-
-@media (max-width: 600px) {
-  .registro-contenido {
-    padding: 24px 18px;
-  }
-
-  .registro h2 {
-    font-size: 26px;
-  }
-}
-
+    @media (max-width: 600px) {
+      .registro-contenido { padding: 24px 18px; }
+      .registro h2 { font-size: 26px; }
+      .auth-actions { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 
 <body>
-
   <header>
     <div class="logo">🌊 Océanos Hoy</div>
-
     <nav>
       <a href="#inicio">Inicio</a>
       <a href="#problema">El problema</a>
@@ -335,11 +93,7 @@
       <div class="hero-content">
         <span class="tag">ODS 14 · Vida submarina</span>
         <h1>El mar también necesita tu ayuda.</h1>
-        <p>
-          Los océanos hacen posible la vida en nuestro planeta.
-          Conocer sus problemas es el primer paso para protegerlos.
-          ¡Cada pequeña acción puede generar un gran cambio!
-        </p>
+        <p>Los océanos hacen posible la vida en nuestro planeta. Conocer sus problemas es el primer paso para protegerlos. ¡Cada pequeña acción puede generar un gran cambio!</p>
         <a class="button" href="#registro">Actúa ahora</a>
         <a class="button secondary" href="#problema">Conoce el problema</a>
       </div>
@@ -347,82 +101,36 @@
 
     <section id="problema">
       <h2 class="section-title">¿Qué está pasando con nuestros océanos?</h2>
-      <p class="section-intro">
-        La contaminación, el cambio climático y la sobrepesca
-        amenazan los ecosistemas marinos y a las especies que viven en ellos.
-      </p>
-
+      <p class="section-intro">La contaminación, el cambio climático y la sobrepesca amenazan los ecosistemas marinos y a las especies que viven en ellos.</p>
       <div class="cards">
         <article class="card">
-          <img
-            src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=85"
-            alt="Residuos plásticos en el ambiente marino">
-          <div class="card-content">
-            <h3>Contaminación</h3>
-            <p>Los plásticos y otros residuos afectan la salud de los animales y los hábitats marinos.</p>
-          </div>
+          <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=85" alt="Residuos plásticos en el ambiente marino">
+          <div class="card-content"><h3>Contaminación</h3><p>Los plásticos y otros residuos afectan la salud de los animales y los hábitats marinos.</p></div>
         </article>
-
         <article class="card">
-          <img
-            src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=900&q=85"
-            alt="Arrecife de coral bajo el agua">
-          <div class="card-content">
-            <h3>Cambio climático</h3>
-            <p>El calentamiento y la acidificación del océano ponen en riesgo los arrecifes y la biodiversidad.</p>
-          </div>
+          <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=900&q=85" alt="Arrecife de coral bajo el agua">
+          <div class="card-content"><h3>Cambio climático</h3><p>El calentamiento y la acidificación del océano ponen en riesgo los arrecifes y la biodiversidad.</p></div>
         </article>
-
         <article class="card">
-          <img
-            src="https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=900&q=85"
-            alt="Vida marina en el océano">
-          <div class="card-content">
-            <h3>Pérdida de biodiversidad</h3>
-            <p>La sobrepesca y la destrucción de hábitats amenazan a muchas especies marinas.</p>
-          </div>
+          <img src="https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=900&q=85" alt="Vida marina en el océano">
+          <div class="card-content"><h3>Pérdida de biodiversidad</h3><p>La sobrepesca y la destrucción de hábitats amenazan a muchas especies marinas.</p></div>
         </article>
       </div>
     </section>
 
     <section class="highlight" id="soluciones">
       <h2 class="section-title">El cambio comienza con soluciones</h2>
-      <p class="section-intro">
-        Proteger la vida submarina requiere educación, responsabilidad
-        y colaboración entre personas, comunidades y gobiernos.
-      </p>
-
+      <p class="section-intro">Proteger la vida submarina requiere educación, responsabilidad y colaboración entre personas, comunidades y gobiernos.</p>
       <div class="cards">
-        <article class="card">
-          <div class="card-content">
-            <h3>♻️ Reducir residuos</h3>
-            <p>Evitar plásticos de un solo uso y separar correctamente la basura.</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-content">
-            <h3>🐠 Proteger especies</h3>
-            <p>Respetar los ecosistemas y apoyar prácticas de pesca sostenible.</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-content">
-            <h3>📚 Crear conciencia</h3>
-            <p>Compartir información y aprender sobre la importancia de los océanos.</p>
-          </div>
-        </article>
+        <article class="card"><div class="card-content"><h3>♻️ Reducir residuos</h3><p>Evitar plásticos de un solo uso y separar correctamente la basura.</p></div></article>
+        <article class="card"><div class="card-content"><h3>🐠 Proteger especies</h3><p>Respetar los ecosistemas y apoyar prácticas de pesca sostenible.</p></div></article>
+        <article class="card"><div class="card-content"><h3>📚 Crear conciencia</h3><p>Compartir información y aprender sobre la importancia de los océanos.</p></div></article>
       </div>
     </section>
 
     <section id="acciones">
       <h2 class="section-title">¡Tú también puedes ayudar!</h2>
-      <p class="section-intro">
-        No necesitas hacer algo enorme para marcar la diferencia.
-        Comienza con acciones sencillas en tu vida diaria.
-      </p>
-
+      <p class="section-intro">No necesitas hacer algo enorme para marcar la diferencia. Comienza con acciones sencillas en tu vida diaria.</p>
       <div class="action-list">
         <div class="action">🌱 Usa una botella reutilizable y evita productos desechables.</div>
         <div class="action">🏖️ Mantén limpias las playas y no dejes residuos.</div>
@@ -442,51 +150,221 @@
     <p>Océanos Hoy · Proyecto educativo · Objetivo de Desarrollo Sostenible 14</p>
     <p>Protejamos la vida submarina. 🌊</p>
   </footer>
-  
-<!-- NUEVA FUNCION: COMUNIDAD OCEANOS HOY -->
-<section id="registro" class="registro">
-  <div class="registro-contenido">
-    <span class="etiqueta">🌊 COMUNIDAD OCEANOS HOY</span>
-    <h2>¡Únete al cambio!</h2>
-    <p>
-      Regístrate para conocer formas de participar
-      y ayudar a proteger nuestros océanos.
-    </p>
 
-    <form>
-      <label for="nombre">Tu nombre</label>
-      <input
-        type="text"
-        id="nombre"
-        placeholder="Escribe tu nombre"
-      >
+  <section id="registro" class="registro">
+    <div class="registro-contenido">
+      <span class="etiqueta">🌊 COMUNIDAD OCÉANOS HOY</span>
+      <h2>¡Únete al cambio!</h2>
+      <p>Crea una cuenta o inicia sesión para guardar tu forma de participar y consultar tus participaciones cuando regreses.</p>
 
-      <label for="correo">Correo electrónico</label>
-      <input
-        type="email"
-        id="correo"
-        placeholder="tucorreo@ejemplo.com"
-      >
+      <div id="zona-auth">
+        <form id="form-auth">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
 
-      <label for="interes">¿Cómo te gustaría participar?</label>
-      <select id="interes">
-        <option>Aprender sobre los océanos</option>
-        <option>Participar en campañas ambientales</option>
-        <option>Compartir información</option>
-        <option>Proteger la vida marina</option>
-      </select>
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
 
-      <button type="button" disabled>
-        Registro próximamente
-      </button>
-    </form>
+          <div class="auth-actions">
+            <button type="button" id="btn-registro">Crear cuenta</button>
+            <button type="submit" id="btn-entrar">Iniciar sesión</button>
+          </div>
+        </form>
+      </div>
 
-    <p class="aviso">
-      Función en desarrollo. Este formulario todavía no
-      recopila ni almacena información.
-    </p>
-  </div>
-</section>
-<!-- FIN DE LA NUEVA FUNCION -->
+      <div id="zona-usuario" class="panel-usuario oculto">
+        <h3 id="saludo-usuario">¡Ya iniciaste sesión!</h3>
+        <form id="form-participacion">
+          <label for="interes">¿Cómo te gustaría participar?</label>
+          <select id="interes" required>
+            <option value="Aprender sobre los océanos">Aprender sobre los océanos</option>
+            <option value="Participar en campañas ambientales">Participar en campañas ambientales</option>
+            <option value="Compartir información">Compartir información</option>
+            <option value="Proteger la vida marina">Proteger la vida marina</option>
+          </select>
+          <button type="submit" id="btn-guardar">Guardar mi participación</button>
+        </form>
+        <h3 style="margin-top:22px;">Mis participaciones</h3>
+        <div id="lista-participaciones" class="participacion-lista">
+          <p>Tus participaciones aparecerán aquí.</p>
+        </div>
+        <button type="button" id="btn-salir">Cerrar sesión</button>
+      </div>
+
+      <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+      <p class="aviso">Tus datos de acceso son gestionados por Supabase. Tu contraseña no se guarda en la tabla de participaciones.</p>
+    </div>
+  </section>
+
+  <!-- Supabase JavaScript SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Pega aquí los datos de tu proyecto Supabase.
+    // Usa únicamente Project URL y Publishable key. Nunca uses secret/service_role.
+    const SUPABASE_URL = "https://usqjhvknsqoojtywnrii.supabase.co/rest/v1/";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_O6AREOOpg-gJedJIyBxs8g_lZL0-K89";
+
+    const mensaje = document.getElementById("mensaje");
+    const zonaAuth = document.getElementById("zona-auth");
+    const zonaUsuario = document.getElementById("zona-usuario");
+    const correoInput = document.getElementById("correo");
+    const contrasenaInput = document.getElementById("contrasena");
+    const lista = document.getElementById("lista-participaciones");
+
+    let supabase = null;
+
+    function mostrarMensaje(texto, tipo) {
+      mensaje.textContent = texto;
+      mensaje.className = "mensaje " + (tipo || "");
+    }
+
+    function mostrarSesion(usuario) {
+      const haySesion = Boolean(usuario);
+      zonaAuth.classList.toggle("oculto", haySesion);
+      zonaUsuario.classList.toggle("oculto", !haySesion);
+      if (usuario) {
+        document.getElementById("saludo-usuario").textContent =
+          "¡Hola! Sesión iniciada con " + usuario.email;
+      }
+    }
+
+    async function cargarParticipaciones() {
+      const { data: { user }, error: errorUsuario } = await supabase.auth.getUser();
+      if (errorUsuario || !user) return;
+
+      const { data, error } = await supabase
+        .from("participaciones")
+        .select("id, forma_participacion")
+        .order("id", { ascending: false });
+
+      if (error) {
+        mostrarMensaje("No se pudieron cargar tus participaciones: " + error.message, "error");
+        return;
+      }
+
+      lista.replaceChildren();
+      if (!data || data.length === 0) {
+        const vacio = document.createElement("p");
+        vacio.textContent = "Todavía no has guardado participaciones.";
+        lista.appendChild(vacio);
+        return;
+      }
+
+      data.forEach((item) => {
+        const elemento = document.createElement("div");
+        elemento.className = "participacion-item";
+        elemento.textContent = "💙 " + item.forma_participacion;
+        lista.appendChild(elemento);
+      });
+    }
+
+    async function iniciarAplicacion() {
+      if (
+        SUPABASE_URL === "PEGA_AQUI_TU_PROJECT_URL" ||
+        SUPABASE_PUBLISHABLE_KEY === "PEGA_AQUI_TU_PUBLISHABLE_KEY"
+      ) {
+        mostrarMensaje("Falta configurar Project URL y Publishable key en el código antes de publicar.", "error");
+        return;
+      }
+
+      if (!window.supabase || !window.supabase.createClient) {
+        mostrarMensaje("No se pudo cargar Supabase. Revisa tu conexión a internet y vuelve a cargar la página.", "error");
+        return;
+      }
+
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) mostrarMensaje("No se pudo comprobar la sesión: " + error.message, "error");
+
+      mostrarSesion(session ? session.user : null);
+      if (session) await cargarParticipaciones();
+
+      supabase.auth.onAuthStateChange((event, sessionActual) => {
+        mostrarSesion(sessionActual ? sessionActual.user : null);
+        if (sessionActual) {
+          // Se difiere la consulta para evitar ejecutar otra llamada Auth dentro del callback.
+          setTimeout(() => cargarParticipaciones(), 0);
+        } else {
+          lista.replaceChildren();
+        }
+      });
+    }
+
+    document.getElementById("btn-registro").addEventListener("click", async () => {
+      if (!supabase) return mostrarMensaje("Primero configura las claves de Supabase.", "error");
+      const email = correoInput.value.trim();
+      const password = contrasenaInput.value;
+      if (!email || !password) return mostrarMensaje("Escribe tu correo y contraseña para crear tu cuenta.", "error");
+      if (password.length < 6) return mostrarMensaje("La contraseña debe tener al menos 6 caracteres.", "error");
+
+      const boton = document.getElementById("btn-registro");
+      boton.disabled = true;
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      boton.disabled = false;
+
+      if (error) return mostrarMensaje("No se pudo crear la cuenta: " + error.message, "error");
+      if (data.session) {
+        mostrarMensaje("¡Cuenta creada! Ya puedes guardar tu participación.", "ok");
+        mostrarSesion(data.user);
+        await cargarParticipaciones();
+      } else {
+        mostrarMensaje("Cuenta creada. Revisa tu correo para confirmar la cuenta y después inicia sesión.", "ok");
+      }
+    });
+
+    document.getElementById("form-auth").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabase) return mostrarMensaje("Primero configura las claves de Supabase.", "error");
+      const email = correoInput.value.trim();
+      const password = contrasenaInput.value;
+      const boton = document.getElementById("btn-entrar");
+      boton.disabled = true;
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      boton.disabled = false;
+
+      if (error) return mostrarMensaje("No se pudo iniciar sesión: " + error.message, "error");
+      mostrarMensaje("¡Bienvenida/o! Has iniciado sesión correctamente.", "ok");
+      mostrarSesion(data.user);
+      await cargarParticipaciones();
+    });
+
+    document.getElementById("form-participacion").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabase) return mostrarMensaje("Supabase no está configurado.", "error");
+
+      const { data: { user }, error: errorUsuario } = await supabase.auth.getUser();
+      if (errorUsuario || !user) return mostrarMensaje("Tu sesión no está activa. Inicia sesión otra vez.", "error");
+
+      const forma = document.getElementById("interes").value;
+      const boton = document.getElementById("btn-guardar");
+      boton.disabled = true;
+
+      const { error } = await supabase.from("participaciones").insert({
+        user_id: user.id,
+        forma_participacion: forma
+      });
+
+      boton.disabled = false;
+      if (error) return mostrarMensaje("No se pudo guardar: " + error.message, "error");
+
+      mostrarMensaje("¡Participación guardada correctamente!", "ok");
+      await cargarParticipaciones();
+    });
+
+    document.getElementById("btn-salir").addEventListener("click", async () => {
+      if (!supabase) return;
+      const { error } = await supabase.auth.signOut();
+      if (error) return mostrarMensaje("No se pudo cerrar sesión: " + error.message, "error");
+      mostrarMensaje("Sesión cerrada correctamente.", "ok");
+      mostrarSesion(null);
+      lista.replaceChildren();
+      correoInput.value = "";
+      contrasenaInput.value = "";
+    });
+
+    iniciarAplicacion();
+  </script>
 </body>
 </html>
