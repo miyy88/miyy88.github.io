@@ -201,7 +201,7 @@
   <script>
     // Pega aquí los datos de tu proyecto Supabase.
     // Usa únicamente Project URL y Publishable key. Nunca uses secret/service_role.
-    const SUPABASE_URL = "https://usqjhvknsqoojtywnrii.supabase.co/rest/v1/";
+    const SUPABASE_URL = "https://usqjhvknsqoojtywnrii.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_O6AREOOpg-gJedJIyBxs8g_lZL0-K89";
 
     const mensaje = document.getElementById("mensaje");
@@ -259,13 +259,10 @@
     }
 
     async function iniciarAplicacion() {
-      if (
-        SUPABASE_URL === "https://usqjhvknsqoojtywnrii.supabase.co/rest/v1/" ||
-        SUPABASE_PUBLISHABLE_KEY === "sb_publishable_O6AREOOpg-gJedJIyBxs8g_lZL0-K89"
-      ) {
-        mostrarMensaje("Falta configurar Project URL y Publishable key en el código antes de publicar.", "error");
-        return;
-      }
+     if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+  mostrarMensaje("Falta configurar Supabase.", "error");
+  return;
+}
 
       if (!window.supabase || !window.supabase.createClient) {
         mostrarMensaje("No se pudo cargar Supabase. Revisa tu conexión a internet y vuelve a cargar la página.", "error");
